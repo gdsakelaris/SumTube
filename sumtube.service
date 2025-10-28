@@ -1,0 +1,17 @@
+[Unit]
+Description=SumTube Django App
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/sumtube
+Environment="PATH=/var/www/sumtube/venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=SumTube.settings_production"
+ExecStart=/var/www/sumtube/venv/bin/gunicorn --workers 3 --bind unix:/var/www/sumtube/sumtube.sock SumTube.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

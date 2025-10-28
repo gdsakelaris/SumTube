@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>SumTube Results</title>
+		{% load static %}
+		<style>
+			@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap");
+
+			body {
+				font-family: "Roboto", Arial, sans-serif;
+			}
+		</style>
+	</head>
+	<body>
+		<a href="/">
+			<img
+				src="{% static 'SumTube_Project/assets/images/sumtube.png' %}"
+				alt="home"
+			/>
+		</a>
+		<hr />
+		<h1>
+			<a>Results for: </a>
+			<a href="{{ inputUrl }}"><u>{{ vidTitle }}</u></a>
+		</h1>
+
+		<span style="color: #d74f4b">
+			<h1>SumTube's Summary:</h1>
+			<p>{{ gptSummary }}</p>
+		</span>
+		<hr />
+		<div style="text-align: left; margin: 20px 0;">
+			<iframe 
+				width="560" 
+				height="315" 
+				src="https://www.youtube.com/embed/{{ ytId }}?rel=0&modestbranding=1" 
+				title="YouTube video player" 
+				frameborder="0" 
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+				allowfullscreen>
+			</iframe>
+		</div>
+	</body>
+</html>
